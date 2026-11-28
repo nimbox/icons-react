@@ -28,19 +28,10 @@ import { CheckIcon, CalendarIcon } from '@nimbox/icons-react';
 ## Build
 
 ```sh
-npm run build          # build:icons → build:types → rollup (esm + cjs + d.ts)
-npm run storybook      # browse the icon gallery
+pnpm run build         # build:icons → build:types → rollup (esm + cjs + d.ts)
+pnpm run storybook     # browse the icon gallery
 ```
 
-
-## Local development against consumers
-
-Use [yalc](https://github.com/wclr/yalc) to link this package into a consumer
-(e.g. `@nimbox/js-react-lux`) without publishing:
-
-```sh
-npm run build:watch:yalc   # rebuilds and runs `yalc push` on change
-```
 
 ## Build Icons
 

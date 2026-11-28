@@ -1,6 +1,18 @@
 {
   "name": "@nimbox/icons-react",
   "version": "1.0.6",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.23.0",
+      "onFail": "error"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^24",
+      "onFail": "error"
+    }
+  },
   "type": "module",
   "exports": {
     ".": {
@@ -15,17 +27,16 @@
   ],
   "scripts": {
     "check": "tsc --noEmit",
-    "prepare-dist": "rm -rf dist/* && npm run build:icons && npm run build:types",
-    "build": "npm run prepare-dist && rollup -c",
+    "prepare-dist": "rm -rf dist/* && pnpm run build:icons && pnpm run build:types",
+    "build": "pnpm run prepare-dist && rollup -c",
     "build:types": "tsc -p tsconfig.build.json --emitDeclarationOnly --declaration --outDir dist/types",
-    "build:watch": "npm run prepare-dist && rollup -cw",
-    "build:watch:yalc": "npm run prepare-dist && rollup -cw -p ./yalc.js",
+    "build:watch": "pnpm run prepare-dist && rollup -cw",
     "build:icons": "rm -f src/icons/components/*.tsx && cp src/icons/sources/*.svg src/icons/outlines && svgr --config-file icons.svgr.config.js --icon --typescript --silent --out-dir src/icons/components src/icons/outlines",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build:storybook": "storybook build"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com/@nimbox"
+    "registry": "https://npm.pkg.github.com"
   },
   "peerDependencies": {
     "react": "^19"
@@ -42,7 +53,6 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.2.0",
-    "execa": "^9.6.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "rollup": "^4.62.2",
